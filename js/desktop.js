@@ -46,6 +46,7 @@ function endSelection() {
   cancelAnimationFrame(drag.frame);
   drag = null;
   selection.hidden = true;
+  desktop.classList.remove('selecting');
 }
 
 desktop.addEventListener('pointerdown', e => {
@@ -54,6 +55,7 @@ desktop.addEventListener('pointerdown', e => {
   selectIcon(null);
   focusWindow(null);
   desktop.setPointerCapture(e.pointerId);
+  desktop.classList.add('selecting');
   drag = {
     startX: e.clientX,
     startY: e.clientY,

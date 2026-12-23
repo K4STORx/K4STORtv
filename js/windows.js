@@ -81,7 +81,7 @@ function createEmbed(src, title) {
 }
 
 async function request(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res;
 }

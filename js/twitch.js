@@ -59,11 +59,25 @@ function renderTwitch() {
   keepOnScreen(win);
 }
 
+async function isLive() {
+  const res = await request(`https://decapi.me/twitch/uptime/${CHANNEL}`);
+  const uptime = await res.text();
+  const live = /^\d+ (week|day|hour|minute|second)/.test(uptime);
+  if (!live && !uptime.includes('offline')) throw new Error(uptime);
+  return live;
+}
+
 async function fetchChannel() {
   const res = await request(`https://api.ivr.fi/v2/twitch/user?login=${CHANNEL}`);
   const [user] = await res.json();
+  let live = !!user.stream;
 
-  twitch.live = !!user.stream;
+  // ivr keeps saying live for a while after a stream ends
+  if (live && Date.now() - new Date(user.stream.createdAt) > 180000) {
+    live = await isLive().catch(() => true);
+  }
+
+  twitch.live = live;
   twitch.title = user.stream?.title ?? '';
   twitch.followers = user.followers ?? twitch.followers;
   twitch.lastStream = user.lastBroadcast?.startedAt ?? twitch.lastStream;
@@ -71,14 +85,9 @@ async function fetchChannel() {
   if (user.logo && !user.logo.includes(AVATAR_ID)) $('#twitch-avatar').src = user.logo;
 }
 
-async function fetchUptime() {
-  const res = await request(`https://decapi.me/twitch/uptime/${CHANNEL}`);
-  const uptime = await res.text();
-  const live = /^\d+ (week|day|hour|minute|second)/.test(uptime);
-  if (!live && !uptime.includes('offline')) throw new Error(uptime);
-
-  twitch.live = live;
-  twitch.title = live ? await request(`https://decapi.me/twitch/title/${CHANNEL}`).then(r => r.text()).catch(() => '') : '';
+async function fetchBackup() {
+  twitch.live = await isLive();
+  twitch.title = await request(`https://decapi.me/twitch/title/${CHANNEL}`).then(r => r.text()).catch(() => '');
 }
 
 async function checkTwitch() {
@@ -86,10 +95,11 @@ async function checkTwitch() {
   twitch.checked = Date.now();
 
   try {
-    await fetchChannel().catch(fetchUptime);
+    await fetchChannel().catch(fetchBackup);
     twitch.failed = false;
   } catch {
-    twitch.failed = !twitch.live;
+    twitch.live = false;
+    twitch.failed = true;
   }
 
   renderTwitch();

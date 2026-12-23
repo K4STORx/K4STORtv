@@ -58,12 +58,16 @@ button {
   overflow: hidden;
   contain: strict;
   touch-action: none;
-  background: url(../img/wallpaper.webp) center / cover;
-  image-rendering: pixelated;
 }
 
-#desktop img {
-  image-rendering: auto;
+#desktop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(../img/wallpaper.webp) center / cover;
+  image-rendering: pixelated;
+  will-change: transform;
 }
 
 #icons {
@@ -134,6 +138,7 @@ button {
   left: 0;
   z-index: 1;
   contain: strict;
+  will-change: transform;
   pointer-events: none;
   background: rgba(164, 94, 229, 0.3);
   border: 1px solid rgba(164, 94, 229, 0.3);
@@ -820,6 +825,11 @@ dialog::backdrop {
   background: linear-gradient(transparent 40%, rgba(255, 255, 255, 0.04) 50%, transparent 60%);
   transform: translateY(-70%);
   animation: roll 9s linear infinite;
+}
+
+#desktop:is(.selecting, .dragging) ~ #glass::before,
+#desktop:is(.selecting, .dragging) ~ #glass::after {
+  animation-play-state: paused;
 }
 
 #bezel {
