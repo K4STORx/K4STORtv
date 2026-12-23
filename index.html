@@ -1,44 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>K4STORtv</title>
-    <style>
-    @font-face {
-        font-family: 'VCR';
-        src: url('./attach/vcr_font.ttf') format('truetype');
-    }
-    
-    body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        margin: 0;
-        text-align: center;
-        font-family: 'VCR', sans-serif;
-        background-image: url('./attach/background.gif');
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center;
-    }
-
-    a:link,
-    a:visited,
-    a:hover,
-    a:focus,
-    a:active {
-  color: inherit;
-  text-decoration: none;
-}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K4os</title>
+  <meta name="description" content="K4STOR's home for streams, videos, socials and projects.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/windows.js" defer></script>
+  <script src="js/desktop.js" defer></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/twitch.js" defer></script>
+  <script src="js/youtube.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </head>
 <body>
-<div>
-    <h1 style="font-size: 50px; color:whitesmoke">@K4STORtv</h1>
-    <h3 style="font-size: 25px; margin-top: -35px; color:whitesmoke"><a href="https://x.com/K4STORtv">X</a> - <a href="https://www.twitch.tv/K4STORtv">TW</a> - <a href="https://www.youtube.com/channel/UCdCYEx0cZ3gBc-oB5SQXhNA">YT</a></h3>
-</div>
+  <main id="desktop">
+    <div id="icons">
+      <button class="icon" data-open="x"><img src="img/x.png" alt=""><span>X</span></button>
+      <button class="icon" data-open="twitch"><img src="img/twitch.png" alt=""><i class="alert">!</i><span>Twitch</span></button>
+      <button class="icon" data-open="youtube"><img src="img/youtube.png" alt=""><span>YouTube</span></button>
+      <a class="icon" href="https://bitsandcaffeine.com/" target="_blank" rel="noopener" draggable="false">
+        <img src="img/bnc.png" alt=""><img class="shortcut" src="img/shortcut.svg" alt=""><span>Bits and Caffeine</span>
+      </a>
+    </div>
+
+    <section class="window" id="welcome" hidden>
+      <header class="titlebar">
+        <img src="img/welcome.svg" alt=""><h2>Welcome</h2>
+        <button class="btn minimize" aria-label="Minimize"></button>
+        <button class="btn close" aria-label="Close"></button>
+      </header>
+      <div class="panel">
+        <picture class="photo">
+          <source media="(prefers-reduced-motion: reduce)" srcset="img/welcome-still.webp">
+          <img src="img/welcome.webp" alt="">
+        </picture>
+        <div>
+          <h3>Hi, my name is K4STOR</h3>
+          <p>Welcome to my website for all of my socials and such.</p>
+        </div>
+      </div>
+      <div class="actions"><button class="btn ok">OK</button></div>
+    </section>
+
+    <section class="window" id="x" hidden>
+      <header class="titlebar">
+        <img src="img/x.png" alt=""><h2>X</h2>
+        <button class="btn minimize" aria-label="Minimize"></button>
+        <button class="btn close" aria-label="Close"></button>
+      </header>
+      <div class="panel">
+        <img class="logo" src="img/x.png" alt="">
+        <div>
+          <h3>K4STORtv</h3>
+          <p>Posts and updates on X</p>
+        </div>
+      </div>
+      <div class="actions"><a class="btn" href="https://x.com/K4STORtv" target="_blank" rel="noopener">Open X</a></div>
+      <footer class="status">Opens in a new tab</footer>
+    </section>
+
+    <section class="window" id="twitch" hidden>
+      <header class="titlebar">
+        <img src="img/twitch.png" alt=""><h2>Twitch</h2>
+        <button class="btn minimize" aria-label="Minimize"></button>
+        <button class="btn close" aria-label="Close"></button>
+      </header>
+      <div class="panel">
+        <div class="photo round"><img id="twitch-avatar" src="img/avatar.webp" alt=""></div>
+        <div>
+          <h3>K4STORtv</h3>
+          <p>i play games from time to time</p>
+          <p id="twitch-state" role="status"></p>
+          <p id="twitch-followers"></p>
+          <p id="twitch-last"></p>
+        </div>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.twitch.tv/k4stortv" target="_blank" rel="noopener">Open Twitch</a></div>
+      <footer class="status">Opens in a new tab</footer>
+    </section>
+
+    <section class="window" id="youtube" hidden>
+      <header class="titlebar">
+        <img src="img/youtube.png" alt=""><h2>YouTube</h2>
+        <button class="btn minimize" aria-label="Minimize"></button>
+        <button class="btn close" aria-label="Close"></button>
+      </header>
+      <div class="panel">
+        <img class="logo" src="img/youtube.png" alt="">
+        <div>
+          <h3>K4STORtv</h3>
+          <p>Videos on YouTube</p>
+          <p id="subscribers"></p>
+        </div>
+      </div>
+      <div id="player"></div>
+      <p id="video-title"></p>
+      <div class="actions"><a class="btn" href="https://www.youtube.com/channel/UCdCYEx0cZ3gBc-oB5SQXhNA" target="_blank" rel="noopener">Open YouTube</a></div>
+      <footer class="status">Opens in a new tab</footer>
+    </section>
+
+    <section class="window" id="contact" hidden>
+      <header class="titlebar">
+        <img src="img/contact.svg" alt=""><h2>Contact</h2>
+        <button class="btn minimize" aria-label="Minimize"></button>
+        <button class="btn close" aria-label="Close"></button>
+      </header>
+      <form id="contact-form" novalidate>
+        <label>Name <input name="name" autocomplete="name" maxlength="80"><small></small></label>
+        <label>Email <input name="email" type="email" autocomplete="email" maxlength="120"><small></small></label>
+        <label>Message <textarea name="message" maxlength="3000"></textarea><small></small></label>
+        <input class="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn">Send</button>
+      </form>
+      <footer class="status" role="status">Your email is only used to reply to you</footer>
+    </section>
+
+    <div id="selection" hidden></div>
+  </main>
+
+  <nav id="menu" hidden>
+    <div class="banner"><span class="brand">K4<small>OS</small></span></div>
+    <div class="items">
+      <button class="folder" id="socials"><img src="img/socials.svg" alt="">Socials<i class="alert">!</i></button>
+      <div class="submenu" hidden>
+        <button data-open="x"><img src="img/x.png" alt="">X</button>
+        <button data-open="twitch"><img src="img/twitch.png" alt="">Twitch<i class="alert">!</i></button>
+        <button data-open="youtube"><img src="img/youtube.png" alt="">YouTube</button>
+      </div>
+      <button class="folder"><img src="img/works.svg" alt="">Works</button>
+      <div class="submenu" hidden>
+        <a href="https://bitsandcaffeine.com/" target="_blank" rel="noopener"><img src="img/bnc.png" alt="">Bits and Caffeine</a>
+      </div>
+      <button data-open="contact"><img src="img/contact.svg" alt="">Contact</button>
+      <hr>
+      <button id="shutdown"><img src="img/power.svg" alt="">Shut Down...</button>
+    </div>
+  </nav>
+
+  <footer id="taskbar">
+    <button class="btn" id="start" aria-label="K4OS menu" aria-expanded="false"><span class="brand">K4<small>OS</small></span></button>
+    <div id="tasks"></div>
+    <div id="clock"><span id="date"></span><span id="time"></span></div>
+  </footer>
+
+  <dialog id="shutdown-dialog">
+    <header class="titlebar"><h2>Shut Down</h2></header>
+    <div class="message"><img src="img/power.svg" alt="">Are you sure you want to shut down?</div>
+    <div class="actions">
+      <button class="btn" id="shutdown-yes">Yes</button>
+      <button class="btn" id="shutdown-no">No</button>
+    </div>
+  </dialog>
+
+  <div id="glass"></div>
+  <svg id="bezel"><path fill-rule="evenodd"/></svg>
+  <div id="off" hidden></div>
 </body>
 </html>
