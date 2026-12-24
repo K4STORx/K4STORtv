@@ -103,7 +103,7 @@ button:disabled {
   top: 16px;
   left: var(--edge);
   display: grid;
-  grid-template-rows: repeat(4, auto);
+  grid-template-rows: repeat(5, auto);
   grid-auto-flow: column;
   gap: 10px;
   pointer-events: none;
@@ -558,6 +558,26 @@ iframe {
   margin: 8px 0 10px;
   font-weight: bold;
   overflow-wrap: anywhere;
+}
+
+/* steam */
+
+#steam-state {
+  font-weight: bold;
+}
+
+#steam-state.online {
+  color: #1b6fb3;
+}
+
+#steam-state.playing {
+  color: #3d7a12;
+}
+
+#steam-state:empty,
+#steam-game:empty,
+#steam-library:empty {
+  display: none;
 }
 
 /* contact */
@@ -1142,6 +1162,7 @@ dialog::backdrop {
 
 /* crt */
 
+#fade,
 #glass,
 #bezel {
   position: fixed;
@@ -1194,6 +1215,13 @@ dialog::backdrop {
   fill: #050506;
 }
 
+#fade path {
+  fill: #050506;
+  stroke: #050506;
+  stroke-width: 8px;
+  filter: blur(6px);
+}
+
 @keyframes scanlines {
   to {
     transform: translateY(3px);
@@ -1225,6 +1253,11 @@ dialog::backdrop {
   :root {
     --taskbar: 36px;
     --edge: 8px;
+  }
+
+  #fade path {
+    stroke-width: 4px;
+    filter: blur(4px);
   }
 
   #taskbar {

@@ -11,6 +11,7 @@
   <script src="js/menu.js" defer></script>
   <script src="js/twitch.js" defer></script>
   <script src="js/youtube.js" defer></script>
+  <script src="js/steam.js" defer></script>
   <script src="js/contact.js" defer></script>
   <script src="js/chess-engine.js" defer></script>
   <script src="js/chess.js" defer></script>
@@ -18,10 +19,13 @@
 </head>
 <body>
   <main id="desktop">
+    <svg id="fade"><path fill-rule="evenodd"/></svg>
+
     <div id="icons">
       <button class="icon" data-open="x"><img src="img/x.png" alt=""><span>X</span></button>
       <button class="icon" data-open="twitch"><img src="img/twitch.png" alt=""><i class="alert">!</i><span>Twitch</span></button>
       <button class="icon" data-open="youtube"><img src="img/youtube.png" alt=""><span>YouTube</span></button>
+      <button class="icon" data-open="steam"><img src="img/steam.png" alt=""><span>Steam</span></button>
       <a class="icon" href="https://bitsandcaffeine.com/" target="_blank" rel="noopener" draggable="false">
         <img src="img/bnc.png" alt=""><img class="shortcut" src="img/shortcut.svg" alt=""><span>Bits and Caffeine</span>
       </a>
@@ -120,6 +124,26 @@
       <footer class="status">Channels open in a new tab</footer>
     </section>
 
+    <section class="window" id="steam" hidden>
+      <header class="titlebar">
+        <img src="img/steam.png" alt=""><h2>Steam</h2>
+        <button class="btn minimize" aria-label="Minimize"></button>
+        <button class="btn close" aria-label="Close"></button>
+      </header>
+      <div class="panel">
+        <div class="photo"><img id="steam-avatar" src="https://avatars.steamstatic.com/1e5d95c4dfbe59baf7ef9cd7427e99bdad1216a2_full.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
+        <div>
+          <h3 id="steam-name">K4STOR</h3>
+          <p id="steam-state"></p>
+          <p id="steam-game"></p>
+          <p id="steam-library"></p>
+          <p>On Steam since June 2014</p>
+        </div>
+      </div>
+      <div class="actions"><a class="btn" id="steam-open" href="https://steamcommunity.com/id/K4STOR/" target="_blank" rel="noopener">Open Steam</a></div>
+      <footer class="status">Opens my profile in a popup</footer>
+    </section>
+
     <section class="window" id="contact" hidden>
       <header class="titlebar">
         <img src="img/contact.svg" alt=""><h2>Contact</h2>
@@ -209,6 +233,7 @@
         <button data-open="x"><img src="img/x.png" alt="">X</button>
         <button data-open="twitch"><img src="img/twitch.png" alt="">Twitch<i class="alert">!</i></button>
         <button data-open="youtube"><img src="img/youtube.png" alt="">YouTube</button>
+        <button data-open="steam"><img src="img/steam.png" alt="">Steam</button>
       </div>
       <button class="folder"><img src="img/works.svg" alt="">Works</button>
       <div class="submenu" hidden>

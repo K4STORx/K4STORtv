@@ -6,6 +6,10 @@ on:
   push:
     branches: ["main"]
 
+  # Refreshes the Steam numbers every 6 hours
+  schedule:
+    - cron: "23 */6 * * *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -31,6 +35,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Update Steam numbers
+        run: node scripts/steam.mjs
+        continue-on-error: true
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

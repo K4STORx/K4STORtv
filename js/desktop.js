@@ -103,8 +103,8 @@ function drawBezel() {
   const c = small ? 5 : 9;
   const r = c + (small ? 14 : 24);
 
-  $('#bezel path').setAttribute('d', `
-    M0 0H${w}V${h}H0z
+  const shape = `
+    M-60 -60H${w + 60}V${h + 60}H-60z
     M${r} ${c}
     Q${w / 2} ${-c} ${w - r} ${c}
     Q${w - c} ${c} ${w - c} ${r}
@@ -114,7 +114,8 @@ function drawBezel() {
     Q${c} ${h - c} ${c} ${h - r}
     Q${-c} ${h / 2} ${c} ${r}
     Q${c} ${c} ${r} ${c}z
-  `);
+  `;
+  $$('#bezel path, #fade path').forEach(path => path.setAttribute('d', shape));
 }
 
 drawBezel();
