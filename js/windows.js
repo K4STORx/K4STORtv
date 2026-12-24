@@ -49,7 +49,7 @@ function openWindow(id) {
   win.task.hidden = false;
 
   if (win.x === undefined) {
-    win.x = 110 + cascade * 28;
+    win.x = 196 + cascade * 28;
     win.y = 40 + cascade * 32;
     cascade++;
   }

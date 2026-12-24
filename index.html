@@ -12,6 +12,9 @@
   <script src="js/twitch.js" defer></script>
   <script src="js/youtube.js" defer></script>
   <script src="js/contact.js" defer></script>
+  <script src="js/chess-engine.js" defer></script>
+  <script src="js/chess.js" defer></script>
+  <script src="js/minesweeper.js" defer></script>
 </head>
 <body>
   <main id="desktop">
@@ -22,6 +25,8 @@
       <a class="icon" href="https://bitsandcaffeine.com/" target="_blank" rel="noopener" draggable="false">
         <img src="img/bnc.png" alt=""><img class="shortcut" src="img/shortcut.svg" alt=""><span>Bits and Caffeine</span>
       </a>
+      <button class="icon" data-open="chess"><img src="img/chess.svg" alt=""><span>Chess</span></button>
+      <button class="icon" data-open="minesweeper"><img src="img/minesweeper.svg" alt=""><span>Jittersweeper</span></button>
     </div>
 
     <section class="window" id="welcome" hidden>
@@ -86,18 +91,33 @@
         <button class="btn minimize" aria-label="Minimize"></button>
         <button class="btn close" aria-label="Close"></button>
       </header>
-      <div class="panel">
-        <img class="logo" src="img/youtube.png" alt="">
-        <div>
-          <h3>K4STORtv</h3>
-          <p>Videos on YouTube</p>
-          <p id="subscribers"></p>
-        </div>
+      <div class="channels">
+        <article class="channel" data-channel="UCdCYEx0cZ3gBc-oB5SQXhNA">
+          <div class="profile">
+            <div class="photo round"><img src="https://yt3.ggpht.com/oNejjF5duBpnYJj6pAEfUdFlfyn00T1leKYiTGCC_REZR0bDuqBF2OaU6gLSdWSpSdTf--ybels=s200-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
+            <div>
+              <h3>K4STORtv</h3>
+              <p class="subscribers"></p>
+            </div>
+          </div>
+          <div class="player"></div>
+          <p class="video-title"></p>
+          <div class="actions"><a class="btn" href="https://www.youtube.com/channel/UCdCYEx0cZ3gBc-oB5SQXhNA" target="_blank" rel="noopener">Open K4STORtv</a></div>
+        </article>
+        <article class="channel" data-channel="UCOdx8avs9AdVQ13YlWG5Ufg">
+          <div class="profile">
+            <div class="photo round"><img src="https://yt3.ggpht.com/XbJyt_rVcYudrsHw0zH4fPcDpjexvsABtVmqpcdu2xS83NeStJ4UMHhD8g7hlo97S88GsfoR6A=s200-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
+            <div>
+              <h3>Bits and Caffeine</h3>
+              <p class="subscribers"></p>
+            </div>
+          </div>
+          <div class="player"></div>
+          <p class="video-title"></p>
+          <div class="actions"><a class="btn" href="https://www.youtube.com/@BitsandCaffeine" target="_blank" rel="noopener">Open Bits and Caffeine</a></div>
+        </article>
       </div>
-      <div id="player"></div>
-      <p id="video-title"></p>
-      <div class="actions"><a class="btn" href="https://www.youtube.com/channel/UCdCYEx0cZ3gBc-oB5SQXhNA" target="_blank" rel="noopener">Open YouTube</a></div>
-      <footer class="status">Opens in a new tab</footer>
+      <footer class="status">Channels open in a new tab</footer>
     </section>
 
     <section class="window" id="contact" hidden>
@@ -116,6 +136,68 @@
       <footer class="status" role="status">Your email is only used to reply to you</footer>
     </section>
 
+    <section class="window" id="chess" hidden>
+      <header class="titlebar">
+        <img src="img/chess.svg" alt=""><h2>Chess</h2>
+        <button class="btn minimize" aria-label="Minimize"></button>
+        <button class="btn close" aria-label="Close"></button>
+      </header>
+      <div class="chess-options">
+        <label>Level
+          <select id="chess-level">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <label>Play as
+          <select id="chess-side">
+            <option value="1">White</option>
+            <option value="-1">Black</option>
+          </select>
+        </label>
+      </div>
+      <div class="chess-frame">
+        <div id="chess-board"></div>
+        <div id="promotion" hidden>
+          <button><img alt=""></button>
+          <button><img alt=""></button>
+          <button><img alt=""></button>
+          <button><img alt=""></button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="chess-undo">Undo</button>
+        <button class="btn" id="chess-new">New game</button>
+      </div>
+      <footer class="status" role="status"></footer>
+    </section>
+
+    <section class="window" id="minesweeper" hidden>
+      <header class="titlebar">
+        <img src="img/minesweeper.svg" alt=""><h2>Jittersweeper</h2>
+        <button class="btn minimize" aria-label="Minimize"></button>
+        <button class="btn close" aria-label="Close"></button>
+      </header>
+      <div class="mine-options">
+        <label>Level
+          <select id="mine-level">
+            <option value="easy">Decaf</option>
+            <option value="medium">Espresso</option>
+            <option value="hard">No sleep</option>
+          </select>
+        </label>
+        <span>Awake for <b id="mine-time"></b></span>
+      </div>
+      <div class="mine-bar">
+        <span class="counter"><img src="img/minesweeper/can.png" alt="Cans left"><b id="mine-count"></b></span>
+        <button class="btn" id="mine-face" aria-label="New game"><img alt=""></button>
+        <span class="counter"><b id="mine-pulse"></b><img class="heart" src="img/minesweeper/heart.svg" alt="beats per minute"></span>
+      </div>
+      <div class="mine-frame"><div id="mine-grid"></div></div>
+      <footer class="status" role="status"></footer>
+    </section>
+
     <div id="selection" hidden></div>
   </main>
 
@@ -131,6 +213,11 @@
       <button class="folder"><img src="img/works.svg" alt="">Works</button>
       <div class="submenu" hidden>
         <a href="https://bitsandcaffeine.com/" target="_blank" rel="noopener"><img src="img/bnc.png" alt="">Bits and Caffeine</a>
+      </div>
+      <button class="folder"><img src="img/games.svg" alt="">Games</button>
+      <div class="submenu" hidden>
+        <button data-open="chess"><img src="img/chess.svg" alt="">Chess</button>
+        <button data-open="minesweeper"><img src="img/minesweeper.svg" alt="">Jittersweeper</button>
       </div>
       <button data-open="contact"><img src="img/contact.svg" alt="">Contact</button>
       <hr>

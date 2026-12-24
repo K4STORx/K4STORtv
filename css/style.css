@@ -30,7 +30,7 @@ body {
   background: #2206c3;
   color: #000;
   font: 13px/1.2 var(--font);
-  cursor: default;
+  cursor: url(../img/cursors/arrow.png), default;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -48,6 +48,34 @@ img {
 button {
   font: inherit;
   color: inherit;
+}
+
+a,
+button,
+select {
+  cursor: url(../img/cursors/hand.png) 5 0, pointer;
+}
+
+label {
+  cursor: inherit;
+}
+
+input,
+textarea {
+  cursor: url(../img/cursors/text.png) 4 9, text;
+}
+
+button:disabled {
+  cursor: inherit;
+}
+
+#contact-form button:disabled,
+.thinking .square {
+  cursor: url(../img/cursors/wait.png) 6 11, wait;
+}
+
+.dragging .titlebar {
+  cursor: url(../img/cursors/move.png) 10 10, move;
 }
 
 /* desktop */
@@ -75,6 +103,8 @@ button {
   top: 16px;
   left: var(--edge);
   display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
   gap: 10px;
   pointer-events: none;
 }
@@ -82,6 +112,7 @@ button {
 .icon {
   position: relative;
   display: grid;
+  grid-template-columns: 100%;
   justify-items: center;
   gap: 5px;
   width: 76px;
@@ -444,37 +475,56 @@ iframe {
 /* youtube */
 
 #youtube {
-  width: min(480px, calc(100% - 8px));
+  width: min(780px, calc(100% - 8px));
 }
 
-#youtube .panel {
+.channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 6px 2px;
+  padding: 14px;
+  background: #fff;
+  box-shadow: var(--sunken), inset 2px 2px #000;
+}
+
+.channel {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
   gap: 12px;
-  padding: 8px;
+  margin-bottom: 10px;
 }
 
-#youtube .logo {
-  width: 52px;
-  height: 52px;
+.channel .photo {
+  width: 56px;
+  height: 56px;
 }
 
-#youtube h3 {
+.channel h3 {
   margin-bottom: 2px;
   font-size: 15px;
 }
 
-#subscribers {
-  font-weight: bold;
+.subscribers {
+  min-height: 18px;
 }
 
-#player {
+.player {
+  position: relative;
+  flex: none;
   aspect-ratio: 16 / 9;
-  margin: 0 2px;
   background: #000;
 }
 
-#player button {
-  position: relative;
-  display: block;
+.player button,
+.player iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   padding: 0;
@@ -482,14 +532,14 @@ iframe {
   background: none;
 }
 
-#player img {
+.player img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-#player .play {
+.player .play {
   position: absolute;
   inset: 0;
   width: 72px;
@@ -499,14 +549,15 @@ iframe {
   box-shadow: var(--raised);
 }
 
-#video-title {
-  margin: 6px 4px 8px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
+.channel .actions {
+  padding: 0;
 }
 
-#video-title:empty {
-  margin-top: 0;
+.video-title {
+  flex: 1;
+  margin: 8px 0 10px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
 }
 
 /* contact */
@@ -573,6 +624,312 @@ iframe {
   position: absolute;
   left: -999px;
 }
+
+/* chess */
+
+#chess {
+  width: min(400px, calc(100% - 8px), max(240px, calc(100vh - 215px)));
+}
+
+.chess-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 4px;
+}
+
+.chess-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+select {
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  box-shadow: var(--sunken), inset 2px 2px #000;
+}
+
+select:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.chess-frame {
+  position: relative;
+  margin: 0 2px 8px;
+  padding: 2px;
+  box-shadow: var(--sunken), inset 2px 2px #000;
+}
+
+#chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.square {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #e9dcf7;
+  touch-action: none;
+}
+
+.square.dark {
+  background: #9b6fcf;
+}
+
+.square.last {
+  background: #f3e38a;
+}
+
+.square.last.dark {
+  background: #cdb35a;
+}
+
+.square.check {
+  background: #e25555;
+}
+
+.square.selected {
+  box-shadow: inset 0 0 0 3px #2206c3;
+}
+
+.square:focus-visible {
+  outline: 2px dotted #000;
+  outline-offset: -4px;
+}
+
+.square img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.square .held {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.square.target::after {
+  content: "";
+  position: absolute;
+  inset: 36%;
+  z-index: 1;
+  background: rgba(34, 6, 195, 0.65);
+}
+
+.square.target:has(img:not([hidden]))::after {
+  inset: 0;
+  border: 4px solid rgba(34, 6, 195, 0.65);
+  background: none;
+}
+
+#promotion {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  width: 60%;
+  height: max-content;
+  margin: auto;
+  padding: 6px;
+  background: var(--gray);
+  box-shadow: var(--frame);
+}
+
+#promotion button {
+  flex: 1;
+  min-width: 0;
+  padding: 2px;
+  border: 0;
+  background: none;
+}
+
+#promotion button:is(:hover, :focus-visible) {
+  background: var(--purple);
+  outline: 0;
+}
+
+#promotion img {
+  display: block;
+  width: 100%;
+}
+
+/* jittersweeper */
+
+#minesweeper {
+  --cell: 26px;
+  width: max-content;
+  max-width: calc(100% - 8px);
+}
+
+.mine-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+}
+
+.mine-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mine-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 2px 6px;
+  padding: 6px;
+  background: #3b2163;
+  box-shadow: var(--sunken);
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 66px;
+  color: #7dff8a;
+  font: 20px/1 "Courier New", monospace;
+}
+
+.counter:last-child {
+  justify-content: flex-end;
+}
+
+.heart {
+  animation: beat var(--beat, 1s) infinite;
+}
+
+@keyframes beat {
+  0%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.25);
+  }
+}
+
+#mine-face {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+#mine-face img {
+  display: block;
+  height: 36px;
+}
+
+.mine-frame {
+  margin: 0 2px 8px;
+  padding: 2px;
+  overflow: auto;
+  background: #6b7391;
+  box-shadow: var(--sunken), inset 2px 2px #000;
+}
+
+#mine-grid {
+  display: grid;
+  width: max-content;
+  margin: auto;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #6b7391 url(../img/minesweeper/lid.svg) center no-repeat;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cell:hover:not(.open, .can, .wrong) {
+  background-color: #8f7bc4;
+}
+
+.cell:active:not(.open, .flagged, .can) {
+  background-size: 22px;
+}
+
+.cell:focus-visible {
+  outline: 2px dotted #fff;
+  outline-offset: -3px;
+}
+
+.cell.open {
+  background: #252a3d;
+  box-shadow: inset 1px 1px #161a28;
+}
+
+.cell.flagged {
+  background-image: url(../img/minesweeper/flag.svg);
+}
+
+.cell.can {
+  background: #252a3d url(../img/minesweeper/can.png) center no-repeat;
+}
+
+.cell.hit {
+  background: url(../img/minesweeper/can.png) center no-repeat, #7a1f3d url(../img/minesweeper/burst.svg) center no-repeat;
+}
+
+.cell.wrong {
+  background: linear-gradient(45deg, transparent 44%, #ff3d5a 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #ff3d5a 44% 56%, transparent 56%),
+    #252a3d url(../img/minesweeper/flag.svg) center no-repeat;
+}
+
+.wired .cell.can {
+  animation: jitter 0.18s steps(2) 14;
+}
+
+.wired .mine-frame {
+  animation: jitter 0.12s steps(2) 6;
+}
+
+@keyframes jitter {
+  0% {
+    transform: translate(-1px, 1px);
+  }
+  50% {
+    transform: translate(1px, -1px);
+  }
+  100% {
+    transform: translate(1px, 1px);
+  }
+}
+
+.near-1 { color: #7fd4ff; }
+.near-2 { color: #7dff8a; }
+.near-3 { color: #ff8095; }
+.near-4 { color: #d0a2ff; }
+.near-5 { color: #ffb454; }
+.near-6 { color: #4fe0d0; }
+.near-7 { color: #fff; }
+.near-8 { color: #ffe14a; }
 
 /* taskbar */
 
@@ -854,6 +1211,10 @@ dialog::backdrop {
 }
 
 @media (max-width: 680px) {
+  .channels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .streaming .stream {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 300px 340px;
@@ -888,6 +1249,15 @@ dialog::backdrop {
   .actions .btn,
   #contact-form .btn {
     min-height: 44px;
+  }
+
+  #minesweeper {
+    --cell: 34px;
+  }
+
+  select {
+    height: 44px;
+    font-size: 16px;
   }
 }
 
