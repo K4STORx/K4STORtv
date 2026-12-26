@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K4os</title>
   <meta name="description" content="K4STOR's home for streams, videos, socials and projects.">
-  <link rel="stylesheet" href="css/style.css?v=1">
-  <script src="js/windows.js?v=1" defer></script>
-  <script src="js/desktop.js?v=1" defer></script>
-  <script src="js/menu.js?v=1" defer></script>
-  <script src="js/twitch.js?v=1" defer></script>
-  <script src="js/youtube.js?v=1" defer></script>
-  <script src="js/steam.js?v=1" defer></script>
-  <script src="js/contact.js?v=1" defer></script>
-  <script src="js/chess-engine.js?v=1" defer></script>
-  <script src="js/chess.js?v=1" defer></script>
-  <script src="js/minesweeper.js?v=1" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script src="js/windows.js?v=2" defer></script>
+  <script src="js/desktop.js?v=2" defer></script>
+  <script src="js/menu.js?v=2" defer></script>
+  <script src="js/twitch.js?v=2" defer></script>
+  <script src="js/youtube.js?v=2" defer></script>
+  <script src="js/steam.js?v=2" defer></script>
+  <script src="js/contact.js?v=2" defer></script>
+  <script src="js/chess-engine.js?v=2" defer></script>
+  <script src="js/chess.js?v=2" defer></script>
+  <script src="js/minesweeper.js?v=2" defer></script>
+  <script src="js/gif.js?v=2" defer></script>
+  <script src="js/downloader.js?v=2" defer></script>
 </head>
 <body>
   <main id="desktop">
@@ -31,6 +33,7 @@
       </a>
       <button class="icon" data-open="chess"><img src="img/chess.svg" alt=""><span>Chess</span></button>
       <button class="icon" data-open="minesweeper"><img src="img/minesweeper.svg" alt=""><span>Jittersweeper</span></button>
+      <button class="icon" data-open="downloader"><img src="img/downloader.svg?v=2" alt=""><span>X&nbsp;Downloader</span></button>
     </div>
 
     <section class="window" id="welcome" hidden>
@@ -222,6 +225,34 @@
       <footer class="status" role="status"></footer>
     </section>
 
+    <section class="window" id="downloader" hidden>
+      <header class="titlebar">
+        <img src="img/downloader.svg?v=2" alt=""><h2>X Downloader</h2>
+        <button class="btn minimize" aria-label="Minimize"></button>
+        <button class="btn close" aria-label="Close"></button>
+      </header>
+      <div class="download-box">
+        <form id="download-form" novalidate>
+          <label for="download-link">Paste a link to an X post</label>
+          <input id="download-link" type="url" autocomplete="off" spellcheck="false" placeholder="https://x.com/name/status/123">
+          <button class="btn">Find</button>
+        </form>
+        <div id="download-result" hidden>
+          <img id="download-thumb" alt="" referrerpolicy="no-referrer">
+          <div>
+            <h3 id="download-author"></h3>
+            <p id="download-info"></p>
+            <label>Save as <select id="download-choice"></select></label>
+            <label id="download-start-row" hidden>Start at second <input id="download-start" type="number" min="0" value="0"></label>
+            <button class="btn" id="download-save">Download</button>
+            <a id="download-open" target="_blank" rel="noopener noreferrer" hidden>Open the video</a>
+          </div>
+        </div>
+        <div id="download-progress" hidden><div></div></div>
+      </div>
+      <footer class="status" role="status">Works with public posts</footer>
+    </section>
+
     <div id="selection" hidden></div>
   </main>
 
@@ -238,6 +269,10 @@
       <button class="folder"><img src="img/works.svg" alt="">Works</button>
       <div class="submenu" hidden>
         <a href="https://bitsandcaffeine.com/" target="_blank" rel="noopener"><img src="img/bnc.png" alt="">Bits and Caffeine</a>
+      </div>
+      <button class="folder"><img src="img/applications.svg" alt="">Applications</button>
+      <div class="submenu" hidden>
+        <button data-open="downloader"><img src="img/downloader.svg?v=2" alt="">X Downloader</button>
       </div>
       <button class="folder"><img src="img/games.svg" alt="">Games</button>
       <div class="submenu" hidden>
